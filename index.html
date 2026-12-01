@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff8ef">
+  <meta name="description" content="A little pastel Christmas greeting, made with love.">
+  <title>Merry Christmas! | A Little Christmas Card</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
+  <main class="page">
+    <div class="garland" aria-hidden="true">
+      <span>✦</span><span>●</span><span>✧</span><span>●</span><span>✦</span><span>●</span><span>✧</span>
+    </div>
+
+    <div class="snowflake snowflake-one" aria-hidden="true">❄</div>
+    <div class="snowflake snowflake-two" aria-hidden="true">✳</div>
+    <div class="snowflake snowflake-three" aria-hidden="true">❅</div>
+
+    <header class="intro">
+      <p class="eyebrow"><span class="eyebrow-star">✦</span> A LITTLE NOTE FOR YOU <span class="eyebrow-star">✦</span></p>
+      <h1>Merry <span>Christmas!</span></h1>
+      <p class="subtitle">A tiny envelope, a big warm wish, just for you.</p>
+    </header>
+
+    <section class="card-area" aria-label="Interactive Christmas card">
+      <div class="side-decoration tree tree-left" aria-hidden="true">
+        <span class="star">★</span><span class="tree-layer layer-one"></span>
+        <span class="tree-layer layer-two"></span><span class="tree-layer layer-three"></span>
+        <span class="trunk"></span>
+      </div>
+
+      <button class="envelope" id="envelope" type="button"
+              aria-label="Open your Christmas card" aria-expanded="false">
+        <span class="envelope-back"></span>
+        <span class="letter" id="letter">
+          <img class="letter-photo" id="letterPhoto" alt="Your uploaded Christmas photo" hidden>
+          <span class="letter-holly">❧</span>
+          <span class="letter-title" id="letterTitle">A little Christmas wish</span><span class="letter-divider">✧ &nbsp; ✧ &nbsp; ✧</span>
+          <span class="letter-message" id="letterMessage">Wishing You a Merry Christmas<br>and a Happy New Year!</span>
+          <span class="letter-sender" id="letterSender" hidden></span>
+          <span class="letter-heart">♥</span>
+        </span>
+        <span class="envelope-front"></span>
+        <span class="envelope-flap"></span>
+        <span class="envelope-seal">✦</span>
+      </button>
+
+      <div class="side-decoration gifts" aria-hidden="true">
+        <span class="gift gift-pink"><i></i></span>
+        <span class="gift gift-mint"><i></i></span>
+      </div>
+    </section>
+
+    <p class="instruction" id="instruction">Click the envelope to open your Christmas card</p>
+    <p class="status" id="status" aria-live="polite">A little surprise is waiting inside <span>♡</span></p>
+
+    <button class="close-button" id="closeButton" type="button" hidden>
+      Close the card <span aria-hidden="true">↻</span>
+    </button>
+
+    <section class="customize-panel" aria-labelledby="customizeHeading">
+      <h2 id="customizeHeading">Make this card yours <span aria-hidden="true">♡</span></h2>
+      <p>Write your own message and put it inside the Christmas card.</p>
+      <form id="customizeForm">
+        <label for="customTitle">Card title</label>
+        <input id="customTitle" name="customTitle" type="text" maxlength="45" value="A little Christmas wish" placeholder="Enter a card title">
+        <label for="customMessage">Your greeting</label>
+        <textarea id="customMessage" name="customMessage" rows="3" maxlength="180" placeholder="Write your Christmas message">Wishing You a Merry Christmas
+and a Happy New Year!</textarea>
+        <label for="customSender">From (optional)</label>
+        <input id="customSender" name="customSender" type="text" maxlength="35" placeholder="Your name">
+        <div class="customize-actions">
+          <button class="apply-button" type="submit">Apply to my card ✨</button>
+          <button class="reset-button" id="resetCard" type="button">Reset</button>
+        </div>
+        <div class="editor-divider"><span>Decorate your card</span></div>
+        <label for="cardColor">Envelope color</label>
+        <select id="cardColor" class="editor-select">
+          <option value="pink">Strawberry pink</option><option value="mint">Mint green</option><option value="lavender">Lavender</option><option value="cream">Vanilla cream</option><option value="berry">Christmas berry</option>
+        </select>
+        <label for="cardFont">Letter font</label>
+        <select id="cardFont" class="editor-select">
+          <option value="serif">Elegant serif</option><option value="sans">Soft modern</option><option value="script">Handwritten</option>
+        </select>
+        <label>Christmas stickers</label>
+        <div class="sticker-picker" id="stickerPicker" aria-label="Choose a sticker">
+          <button type="button" class="sticker-choice active" data-sticker="🎄" aria-label="Christmas tree">🎄</button>
+          <button type="button" class="sticker-choice" data-sticker="🎅" aria-label="Santa">🎅</button>
+          <button type="button" class="sticker-choice" data-sticker="🦌" aria-label="Reindeer">🦌</button>
+          <button type="button" class="sticker-choice" data-sticker="⛄" aria-label="Snowman">⛄</button>
+          <button type="button" class="sticker-choice" data-sticker="🔔" aria-label="Bell">🔔</button>
+          <button type="button" class="sticker-choice" data-sticker="❤️" aria-label="Heart">❤️</button>
+          <button type="button" class="sticker-choice" data-sticker="❄️" aria-label="Snowflake">❄️</button>
+          <button type="button" class="sticker-choice" data-sticker="🎁" aria-label="Gift">🎁</button>
+        </div>
+        <label for="cardEffect">Atmosphere effect</label>
+        <select id="cardEffect" class="editor-select">
+          <option value="snow">Gentle snowfall</option><option value="sparkle">Twinkling sparkles</option><option value="hearts">Floating hearts</option><option value="none">No extra effect</option>
+        </select>
+        <div class="customize-actions export-actions">
+          <button class="apply-button" id="downloadCard" type="button">Download card PNG ↓</button>
+          <button class="reset-button" id="musicToggle" type="button" aria-pressed="false">♫ Play Christmas music</button>
+        </div>
+        <p class="edit-feedback" id="editFeedback" aria-live="polite">You can change the words whenever you like.</p>
+      </form>
+      <span class="card-sticker" id="cardSticker" aria-hidden="true">🎄</span>
+    </section>
+
+
+    <section class="extra-studio" aria-label="More Christmas surprises">
+      <div class="studio-heading"><p class="eyebrow">LITTLE CHRISTMAS MAGIC</p><h2>More surprises for you <span>♡</span></h2><p>Make your greeting even more personal and memorable.</p></div>
+      <div class="feature-grid">
+        <article class="feature-card"><span class="feature-icon">💌</span><h3>Secret Message</h3><p>A little hidden wish, waiting to be discovered.</p><label for="secretInput">Your secret wish</label><textarea id="secretInput" rows="2" maxlength="160" placeholder="Write a little secret message..."></textarea><button class="feature-button" id="secretButton" type="button">Reveal secret ✨</button><p class="secret-reveal" id="secretReveal" hidden></p></article>
+        <article class="feature-card"><span class="feature-icon">📸</span><h3>A Photo to Remember</h3><p>Add a favorite memory to the inside of your card.</p><label class="upload-button" for="photoUpload">Choose a photo ↑</label><input id="photoUpload" type="file" accept="image/*" hidden><button class="text-button" id="removePhoto" type="button" hidden>Remove photo</button><p class="feature-hint" id="photoStatus">Your photo stays in this browser session.</p></article>
+        <article class="feature-card countdown-card"><span class="feature-icon">⏳</span><h3>Christmas Countdown</h3><p>Counting down to the most wonderful day.</p><div class="countdown" aria-live="polite"><div><strong id="countDays">--</strong><span>Days</span></div><div><strong id="countHours">--</strong><span>Hours</span></div><div><strong id="countMinutes">--</strong><span>Minutes</span></div><div><strong id="countSeconds">--</strong><span>Seconds</span></div></div><p class="feature-hint" id="countdownYear"></p></article>
+        <article class="feature-card gift-card"><span class="feature-icon">🎁</span><h3>Surprise Gift</h3><p>Tap the present and see what's waiting inside.</p><button class="gift-surprise" id="giftButton" type="button" aria-label="Open surprise gift"><span class="gift-box">🎁</span><span class="gift-burst" id="giftBurst" hidden>💖 ✨ ⭐</span></button><p class="gift-message" id="giftMessage" aria-live="polite">A little surprise is waiting...</p></article>
+        <article class="feature-card postcard-card"><span class="feature-icon">📮</span><h3>Christmas Postcard</h3><p>Prepare a sweet postcard for someone special.</p><label for="postcardTo">To</label><input id="postcardTo" type="text" maxlength="35" placeholder="Someone special"><label for="postcardFrom">From</label><input id="postcardFrom" type="text" maxlength="35" placeholder="Your name"><div class="postcard-preview" id="postcardPreview"><div class="postcard-stamp">✉<small>25 DEC</small></div><strong>Merry Christmas!</strong><span id="postcardAddress">To: Someone special</span><span id="postcardSignature">From: You ♡</span></div></article>
+        <article class="feature-card snowglobe-card"><span class="feature-icon">❄️</span><h3>Snow Globe</h3><p>Give the globe a shake for a little winter magic.</p><button class="snowglobe-button" id="snowglobeButton" type="button" aria-label="Shake the snow globe"><span class="snowglobe"><span class="globe-snow">❄ · ✧ · ❄</span><span class="globe-tree">🎄</span><span class="globe-base">♡</span></span></button><p class="feature-hint" id="globeStatus">Tap the globe to shake the snow.</p></article>
+      </div>
+    </section>
+
+    <footer>Made with <span aria-label="love">♥</span> and a little Christmas magic</footer>
+  <p class="audio-note">♪ Original gentle holiday melody · Press play to listen</p>
+  </main>
+</body>
+</html>
